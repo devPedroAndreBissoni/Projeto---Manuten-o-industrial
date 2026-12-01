@@ -1,16 +1,3 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
-<<<<<<< HEAD
--- Tempo de geração: 01/12/2026 às 12:59
-=======
--- Tempo de geração: 01/12/2026 às 12:26
->>>>>>> 1e7825bea92f30d9c173c61a2120c9ebfb376d52
--- Versão do servidor: 10.4.32-MariaDB
--- Versão do PHP: 8.2.12
-
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
