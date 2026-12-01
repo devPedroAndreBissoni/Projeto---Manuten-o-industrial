@@ -118,3 +118,97 @@ button[type="submit"]:active {
 .brand {
     height: 100vh;
 }
+/* ===== Modal "Esqueceu a senha?" (cole no fim do style.css) ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+}
+.modal[hidden] { display: none; }
+
+.modal-fundo {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    background: rgba(56, 42, 29, 0.55);
+}
+
+.modal-caixa {
+    position: relative;
+    min-height: 0;
+    width: 92%;
+    max-width: 420px;
+    background-color: #FEF6DD;
+    border-radius: 12px;
+    padding: 35px 32px 28px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+.modal-caixa h2 {
+    text-align: center;
+    color: #382a1d;
+    margin-bottom: 22px;
+    font-size: 1.6rem;
+}
+
+.modal-x {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    min-height: 0;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: #4a5568;
+    cursor: pointer;
+}
+.modal-x:hover { color: #D84C32; }
+
+.campo input.invalido {
+    border-color: #a12d17;
+    background-color: #fde8e4;
+}
+
+.mostrar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #4a5568;
+    cursor: pointer;
+}
+.mostrar input { min-height: 0; }
+
+body.modal-aberto { overflow: hidden; }
+
+.modal button[type="submit"],
+.modal #esq-sucesso button {
+    width: 100%;
+    padding: 14px;
+    background-color: #DE5D34;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+.modal button:disabled { opacity: 0.7; cursor: wait; }
+
+.link-esqueceu,
+.link-esqueceu:visited,
+.link-esqueceu:hover {
+    display: block;
+    text-align: right;
+    font-size: 0.9rem;
+    color: #D84C32;
+    text-decoration: none;
+    font-weight: 600;
+}
