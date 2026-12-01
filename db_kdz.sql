@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 26/11/2026 às 14:06
+-- Tempo de geração: 01/12/2026 às 12:59
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -102,15 +102,36 @@ INSERT INTO `categoria` (`id_categoria`, `tipo_categoria`, `ativo_categoria`) VA
 CREATE TABLE `chama_administrador_ords` (
   `id_chama_administrador_ords` int(11) NOT NULL,
   `id_administrador` int(11) NOT NULL,
-  `id_ords` int(11) NOT NULL
+  `id_ords` int(11) NOT NULL,
+  `visto_notificacao` tinyint(1) NOT NULL DEFAULT 0,
+  `data_visto_notificacao` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Despejando dados para a tabela `chama_administrador_ords`
 --
 
-INSERT INTO `chama_administrador_ords` (`id_chama_administrador_ords`, `id_administrador`, `id_ords`) VALUES
-(1, 1, 1);
+INSERT INTO `chama_administrador_ords` (`id_chama_administrador_ords`, `id_administrador`, `id_ords`, `visto_notificacao`, `data_visto_notificacao`) VALUES
+(1, 1, 1, 1, '2026-12-01 08:31:14'),
+(2, 1, 1117, 0, NULL),
+(3, 1, 1116, 1, '2026-12-01 08:31:16'),
+(4, 1, 1115, 1, '2026-12-01 08:32:00'),
+(5, 1, 1110, 1, '2026-12-01 08:39:47'),
+(6, 1, 1100, 1, '2026-12-01 08:23:45'),
+(7, 1, 1090, 1, '2026-12-01 08:23:45'),
+(8, 3, 1112, 0, NULL),
+(9, 3, 1098, 0, NULL),
+(10, 3, 1076, 1, '2026-12-01 05:51:44'),
+(11, 4, 1114, 0, NULL),
+(12, 4, 1101, 1, '2026-11-30 08:51:44'),
+(13, 4, 1066, 0, NULL),
+(14, 5, 1109, 0, NULL),
+(15, 5, 1087, 0, NULL),
+(16, 5, 1054, 1, '2026-11-29 08:51:44'),
+(17, 5, 1032, 0, NULL),
+(18, 6, 1113, 0, NULL),
+(19, 6, 1092, 1, '2026-12-01 03:51:44'),
+(20, 6, 1045, 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -121,8 +142,32 @@ INSERT INTO `chama_administrador_ords` (`id_chama_administrador_ords`, `id_admin
 CREATE TABLE `chama_funcionario_ords` (
   `id_chama_funcionario_ords` int(11) NOT NULL,
   `id_funcionario` int(11) NOT NULL,
-  `id_ords` int(11) NOT NULL
+  `id_ords` int(11) NOT NULL,
+  `visto_notificacao` tinyint(1) NOT NULL DEFAULT 0,
+  `data_visto_notificacao` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `chama_funcionario_ords`
+--
+
+INSERT INTO `chama_funcionario_ords` (`id_chama_funcionario_ords`, `id_funcionario`, `id_ords`, `visto_notificacao`, `data_visto_notificacao`) VALUES
+(1, 1, 1089, 0, NULL),
+(2, 1, 1088, 0, NULL),
+(3, 1, 1080, 1, '2026-12-01 08:23:45'),
+(4, 1, 1070, 1, '2026-12-01 08:23:45'),
+(5, 3, 1060, 0, NULL),
+(6, 3, 1050, 0, NULL),
+(7, 1, 1105, 0, NULL),
+(8, 1, 1095, 0, NULL),
+(9, 1, 1085, 1, '2026-12-01 04:51:44'),
+(10, 2, 1111, 1, '2026-12-01 08:52:14'),
+(11, 2, 1103, 0, NULL),
+(12, 2, 1094, 1, '2026-11-30 08:51:44'),
+(13, 2, 1058, 1, '2026-12-01 08:52:16'),
+(14, 3, 1075, 0, NULL),
+(15, 3, 1065, 1, '2026-12-01 02:51:44'),
+(16, 3, 1055, 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -133,8 +178,31 @@ CREATE TABLE `chama_funcionario_ords` (
 CREATE TABLE `chama_gerente_ords` (
   `id_chama_gerente_ords` int(11) NOT NULL,
   `id_gerente` int(11) NOT NULL,
-  `id_ords` int(11) NOT NULL
+  `id_ords` int(11) NOT NULL,
+  `visto_notificacao` tinyint(1) NOT NULL DEFAULT 0,
+  `data_visto_notificacao` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `chama_gerente_ords`
+--
+
+INSERT INTO `chama_gerente_ords` (`id_chama_gerente_ords`, `id_gerente`, `id_ords`, `visto_notificacao`, `data_visto_notificacao`) VALUES
+(1, 3, 1040, 0, NULL),
+(2, 3, 1039, 1, '2026-12-01 08:23:45'),
+(3, 3, 1030, 0, NULL),
+(4, 4, 1020, 0, NULL),
+(5, 4, 1010, 1, '2026-12-01 08:23:45'),
+(6, 3, 1107, 0, NULL),
+(7, 3, 1045, 0, NULL),
+(8, 3, 1035, 1, '2026-12-01 06:51:44'),
+(9, 4, 1104, 0, NULL),
+(10, 4, 1015, 0, NULL),
+(11, 4, 1005, 1, '2026-11-28 08:51:44'),
+(12, 5, 1108, 0, NULL),
+(13, 5, 1097, 0, NULL),
+(14, 5, 1072, 1, '2026-11-30 08:51:44'),
+(15, 5, 1048, 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -536,7 +604,8 @@ CREATE TABLE `manutencao` (
 INSERT INTO `manutencao` (`id_manutencao`, `tipo_manutencao`, `descricao_manutencao`, `ativo_manutencao`) VALUES
 (1, 'Preventiva', 'Calibração / ajuste — aaaaa', 1),
 (2, 'Corretiva', 'Conserto após falha', 1),
-(3, 'Preditiva', 'Manutenção baseada em monitoramento', 1);
+(3, 'Preditiva', 'Manutenção baseada em monitoramento', 1),
+(4, 'Preventiva', 'Inspeção periódica — asasasa', 1);
 
 -- --------------------------------------------------------
 
@@ -699,7 +768,8 @@ INSERT INTO `ordem_de_serviço` (`id_ords`, `id_manutenção`, `datetime_ords`, 
 (1113, 3, '2026-09-03 09:45:00', 'Baixa', 'Cesar Stati', 1),
 (1114, 2, '2026-09-22 11:00:00', 'Média', 'Lucas Brasil', 1),
 (1115, 2, '2026-10-18 18:15:00', 'Baixa', 'Julio', 1),
-(1116, 2, '2026-11-17 21:15:00', 'Baixa', 'Ana Julia', 1);
+(1116, 2, '2026-11-17 21:15:00', 'Baixa', 'Ana Julia', 1),
+(1117, 4, '2026-12-01 07:55:12', 'Baixa', 'supinpa', 0);
 
 -- --------------------------------------------------------
 
@@ -742,6 +812,7 @@ CREATE TRIGGER `trg_produto_estoque_au` AFTER UPDATE ON `produto` FOR EACH ROW B
   IF NEW.`estoque_produto` <> OLD.`estoque_produto` THEN
     IF EXISTS (SELECT 1 FROM `estoque_mensal`
                 WHERE `id_produto` = NEW.`id_produto`
+
                   AND `mes` = DATE_FORMAT(CURDATE(), '%Y-%m-01')) THEN
       UPDATE `estoque_mensal`
          SET `quantidade` = NEW.`estoque_produto`
@@ -889,7 +960,8 @@ INSERT INTO `recebe_maquina_ords` (`id_recebe_maquina_ords`, `id_maquina`, `id_o
 (114, 4, 1113),
 (115, 4, 1114),
 (116, 4, 1115),
-(117, 4, 1116);
+(117, 4, 1116),
+(118, 4, 1117);
 
 -- --------------------------------------------------------
 
@@ -938,6 +1010,7 @@ ALTER TABLE `categoria`
 --
 ALTER TABLE `chama_administrador_ords`
   ADD PRIMARY KEY (`id_chama_administrador_ords`),
+  ADD UNIQUE KEY `uq_chama_administrador_ords` (`id_administrador`,`id_ords`),
   ADD KEY `id_administrador` (`id_administrador`),
   ADD KEY `id_ords` (`id_ords`);
 
@@ -946,6 +1019,7 @@ ALTER TABLE `chama_administrador_ords`
 --
 ALTER TABLE `chama_funcionario_ords`
   ADD PRIMARY KEY (`id_chama_funcionario_ords`),
+  ADD UNIQUE KEY `uq_chama_funcionario_ords` (`id_funcionario`,`id_ords`),
   ADD KEY `id_funcionario` (`id_funcionario`),
   ADD KEY `id_ords` (`id_ords`);
 
@@ -954,6 +1028,7 @@ ALTER TABLE `chama_funcionario_ords`
 --
 ALTER TABLE `chama_gerente_ords`
   ADD PRIMARY KEY (`id_chama_gerente_ords`),
+  ADD UNIQUE KEY `uq_chama_gerente_ords` (`id_gerente`,`id_ords`),
   ADD KEY `id_gerente` (`id_gerente`),
   ADD KEY `id_ords` (`id_ords`);
 
@@ -1080,19 +1155,19 @@ ALTER TABLE `administrador`
 -- AUTO_INCREMENT de tabela `chama_administrador_ords`
 --
 ALTER TABLE `chama_administrador_ords`
-  MODIFY `id_chama_administrador_ords` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_chama_administrador_ords` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT de tabela `chama_funcionario_ords`
 --
 ALTER TABLE `chama_funcionario_ords`
-  MODIFY `id_chama_funcionario_ords` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_chama_funcionario_ords` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT de tabela `chama_gerente_ords`
 --
 ALTER TABLE `chama_gerente_ords`
-  MODIFY `id_chama_gerente_ords` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_chama_gerente_ords` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT de tabela `estoque_mensal`
@@ -1134,13 +1209,13 @@ ALTER TABLE `gerencia_gerente_produto`
 -- AUTO_INCREMENT de tabela `ordem_de_serviço`
 --
 ALTER TABLE `ordem_de_serviço`
-  MODIFY `id_ords` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1117;
+  MODIFY `id_ords` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1118;
 
 --
 -- AUTO_INCREMENT de tabela `recebe_maquina_ords`
 --
 ALTER TABLE `recebe_maquina_ords`
-  MODIFY `id_recebe_maquina_ords` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=118;
+  MODIFY `id_recebe_maquina_ords` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=119;
 
 --
 -- Restrições para tabelas despejadas

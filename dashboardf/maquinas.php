@@ -98,14 +98,29 @@ $menu = [ //array do menu (igual ao do index.php)
                     <span class="avatar"></span>
                     <span><strong><?= htmlspecialchars($nomeUsuario) ?></strong></span>
                 </div>
+                
                 <button class="btn-login" type="button" data-action="login"> <!--Ícone do login/Usuário-->
                     <span class="icon-circle" aria-hidden="true">
                         <span class="icon-user"></span>
                     </span>
                 </button>
-                <button class="icon-btn" aria-label="Notificações">
-                    <img src="img/sino.svg" alt="sininho">
-                </button>
+
+                <!--Sino de notificações (js/notificacoes.js)-->
+                <div class="notif" id="notif" data-url="notificacoes.php">
+                    <input type="hidden" id="notif-csrf" value="<?= htmlspecialchars($csrf) ?>">
+
+                    <button type="button" class="icon-btn" id="btn-notificacoes" aria-label="Notificações" title="Notificações"
+                            aria-haspopup="true" aria-expanded="false" aria-controls="notif-painel">
+                        <img src="img/sino.svg" alt="">
+                        <span class="notif-badge" id="notif-badge" hidden>0</span>
+                    </button>
+
+                    <div class="notif-painel" id="notif-painel" hidden>
+                        <div class="notif-topo">Notificações</div>
+                        <ul class="notif-lista" id="notif-lista"></ul>
+                    </div>
+                </div>
+
                 <button type="button" class="icon-btn" id="btn-conta" aria-label="Configurações da conta">
                     <img src="img/engrenagem.svg" alt="Config">
                 </button>
@@ -481,6 +496,7 @@ $menu = [ //array do menu (igual ao do index.php)
 <?php $maquinasOrdem = $maquinas; include 'modal_ordem.php'; ?> <!--Modal de nova ordem de serviço (botão da chave)-->
 
 <script src="https://www.gstatic.com/charts/loader.js"></script>
+<script src="js/notificacoes.js"></script>
 <script src="js/historico_maquina.js"></script>
 <script src="js/grafico_maquina.js"></script>
 <script src="js/listar_maquinas.js"></script>
