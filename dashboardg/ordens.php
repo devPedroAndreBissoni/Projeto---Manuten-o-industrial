@@ -62,7 +62,7 @@ function classeUrgencia(string $u): string
     switch ($u) {
         case 'Baixa': return 'badge-ativo';
         case 'Média': return 'badge-medio';
-        default:      return 'badge-inativo'; // Alta / Urgente
+        default:      return 'badge-inativo';  // Alta / Urgente
     }
 }
 

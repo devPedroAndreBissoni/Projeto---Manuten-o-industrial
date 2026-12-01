@@ -20,15 +20,7 @@
         <div class = "brand">
             <img src="img/logo-kidzy-vetorizado.svg" alt="Kidzy Brinquedos" class="logo"><!--classe da logo-->
         </div>
-
-            <nav class="main-nav" aria-label="Navegação Principal"> <!--Botão de pesquisa-->
-                <button class="nav-item search trigger" type="button" aria-label="Pesquisar">
-                    <span class="icon-circle" aria-hidden="true">
-                        <span class="icon-search"></span>
-                    </span>
-                    <span>Pesquisar</span>
-                </button>
-
+            <nav class="main-nav" aria-label="Principal">
                 <button class="nav-item" type="button" data-action="contact"> <!--Tipo do ícone de pesquisa-->
                     <span class="icon-circle" aria-hidden="true">
                         <span class="icon-phone">
@@ -73,19 +65,28 @@
 
 </main>
 
-<div class = "search-modal" id="searchModal" aria-hidden="true"> <!--Modal de Busca-->
-    <div class="search-box" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
-        <button class="close-search" type="button" aria-label="Fechar">x</button>
-        <h2 id="searchTitle">Pesquisar</h2>
+<!-- Modal: contato -->
+<div class="modal" id="modal-contato" hidden>
+    <div class="modal-fundo" data-fechar></div>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="contato-titulo">
+        <button type="button" class="modal-x" data-fechar aria-label="Fechar">&times;</button>
+        <h2 id="contato-titulo">Contato</h2>
 
-        <div class="search-field">
-            <input id="searchInput" type="search" placeholder="O que você procura?">
-            <button id="searchButton" type="button">Buscar</button>
+        <p class="contato-carregando" id="contato-carregando">Carregando...</p>
+        <p class="contato-erro" id="contato-erro" role="alert" hidden></p>
+
+        <div id="contato-conteudo" hidden>
+            <p class="contato-nome" id="contato-nome"></p>
+            <p class="contato-cargo" id="contato-cargo"></p>
+            <dl class="contato-grid">
+                <dt>E-mail</dt>
+                <dd><a id="contato-email" href="#"></a></dd>
+                <dt>Telefone</dt>
+                <dd><a id="contato-telefone" href="#"></a></dd>
+            </dl>
         </div>
-
-        <p id="searchResult">Digite algo para pesquisar.</p>
     </div>
-</div> 
-<script src="script.js"></script> <!--chamando o modal de busca, ou melhor o documento que possui os scripts-->
+</div>
+<script src="contato.js"></script> <!--chamando o modal de busca, ou melhor o documento que possui os scripts-->
 </body>
 </html>
