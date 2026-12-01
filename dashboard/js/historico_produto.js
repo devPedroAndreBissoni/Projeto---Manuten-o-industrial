@@ -2,8 +2,8 @@
  * historico_produto.js
  * Botão "Histórico" (relógio) da tela de Produtos:
  *  - abre o modal e busca os dados em historico_produto.php (fetch)
- *  - gráfico de barras (Google Charts) do estoque por mês
- *  - lista dos responsáveis (administradores e gerentes) pelo produto
+ *  - mostra só o nome do produto e o gráfico de barras (Google Charts) do estoque por mês
+ *    (código, categoria, produção e responsáveis ficam no modal de Detalhes)
  *  - tudo montado com textContent (seguro contra HTML injetado)
  */
 (function () {
@@ -11,15 +11,27 @@
     const tbody = document.querySelector('.table-card tbody');
     if (!modal || !tbody) return;
 
-    const csrf       = document.getElementById('historico-csrf').value;
+    const csrfEl     = document.getElementById('historico-csrf');
     const carregando = document.getElementById('historico-carregando');
     const erro       = document.getElementById('historico-erro');
     const conteudo   = document.getElementById('historico-conteudo');
     const nomeEl     = document.getElementById('historico-nome');
-    const statusEl   = document.getElementById('historico-status');
-    const grid       = document.getElementById('historico-grid');
     const grafico    = document.getElementById('historico-grafico');
-    const listaResp  = document.getElementById('historico-resp');
+
+    // Confere se todos os elementos do modal existem; se faltar algum, diz qual
+    // (sem isso, apagar um elemento do HTML derruba o script e o botão para de funcionar)
+    const obrigatorios = {
+        'historico-csrf': csrfEl, 'historico-carregando': carregando,
+        'historico-erro': erro, 'historico-conteudo': conteudo,
+        'historico-nome': nomeEl, 'historico-grafico': grafico
+    };
+    const faltando = Object.keys(obrigatorios).filter(id => !obrigatorios[id]);
+    if (faltando.length) {
+        console.error('historico_produto.js: faltam estes ids no HTML do modal:', faltando.join(', '));
+        return;
+    }
+
+    const csrf = csrfEl.value;
 
     let gatilho = null;
     let pedido = 0;             // evita que uma resposta antiga sobrescreva uma mais nova
@@ -80,60 +92,6 @@
         new google.visualization.ColumnChart(grafico).draw(dados, opcoes);
     }
 
-    /* ---------- formatação e montagem ---------- */
-
-    function formatarData(v) {
-        if (!v) return '-';
-        const d = new Date(String(v).replace(' ', 'T'));
-        return isNaN(d) ? v : d.toLocaleDateString('pt-BR');
-    }
-
-    function campo(rotulo, valor) {
-        const dt = document.createElement('dt');
-        dt.textContent = rotulo;
-        const dd = document.createElement('dd');
-        dd.textContent = (valor === null || valor === undefined || valor === '') ? '-' : valor;
-        grid.append(dt, dd);
-    }
-
-    function itemLista(lista, texto, detalhe) {
-        const li = document.createElement('li');
-        const a = document.createElement('span');
-        a.textContent = texto;
-        li.appendChild(a);
-        if (detalhe) {
-            const b = document.createElement('span');
-            b.className = 'detalhes-item-sec';
-            b.textContent = detalhe;
-            li.appendChild(b);
-        }
-        lista.appendChild(li);
-    }
-
-    function montar(res) {
-        const d = res.dados;
-
-        nomeEl.textContent = d.nome;
-        statusEl.textContent = d.ativo ? 'Ativo' : 'Inativo';
-        statusEl.className = 'badge ' + (d.ativo ? 'badge-ativo' : 'badge-inativo');
-
-        grid.replaceChildren();
-        campo('Código', d.id);
-        campo('Categoria', d.categoria);
-        campo('Data de produção', formatarData(d.producao));
-        campo('Estoque atual', d.estoque.toLocaleString('pt-BR'));
-
-        listaResp.replaceChildren();
-        if (res.responsaveis.length) {
-            res.responsaveis.forEach(r => itemLista(listaResp, r.nome, r.papel));
-        } else {
-            const li = document.createElement('li');
-            li.className = 'detalhes-vazio';
-            li.textContent = 'Nenhum responsável vinculado.';
-            listaResp.appendChild(li);
-        }
-    }
-
     /* ---------- abrir / fechar / carregar ---------- */
 
     function estado(modo, mensagem) {
@@ -171,7 +129,7 @@
                 return;
             }
 
-            montar(res);
+            nomeEl.textContent = res.dados.nome;
             estado('ok');                 // o conteúdo precisa estar VISÍVEL antes de desenhar
             linhasEstoque = res.estoque;
             desenharGrafico(res.estoque);

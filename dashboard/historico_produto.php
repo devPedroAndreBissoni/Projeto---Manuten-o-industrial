@@ -2,9 +2,8 @@
 /*
  * historico_produto.php
  * Devolve (em JSON) o histórico de UM produto para o modal do botão "Histórico":
- *   - dados:        informações do produto (categoria, produção, estoque atual)
- *   - estoque:      estoque por mês, últimos 12 meses (gráfico de barras)
- *   - responsaveis: administradores e gerentes que gerenciam o produto
+ *   - dados:   só o nome do produto (as demais informações ficam no modal de Detalhes)
+ *   - estoque: estoque por mês, últimos 12 meses (gráfico de barras)
  */
 
 require_once 'conexao.php';
@@ -81,27 +80,18 @@ if (!$id) {
 }
 
 try {
-    /* 4) Dados principais do produto */
+    /* 4) Só o que o histórico precisa: o nome e o estoque de hoje (para o mês atual do gráfico) */
     $q = $pdo->prepare(
-        "SELECT p.id_produto      AS id,
-                p.nome_produto    AS nome,
-                p.estoque_produto AS estoque,
-                p.data_producao   AS producao,
-                p.ativo_produto   AS ativo,
-                c.tipo_categoria  AS categoria
-           FROM produto p
-     INNER JOIN categoria c ON c.id_categoria = p.id_categoria
-          WHERE p.id_produto = :id"
+        "SELECT nome_produto AS nome, estoque_produto AS estoque
+           FROM produto
+          WHERE id_produto = :id"
     );
     $q->execute([':id' => $id]);
-    $dados = $q->fetch();
+    $produto = $q->fetch();
 
-    if (!$dados) {
+    if (!$produto) {
         responder(false, 'Produto não encontrado.', [], 404);
     }
-
-    $dados['ativo']   = (int) $dados['ativo'] === 1;
-    $dados['estoque'] = (int) $dados['estoque'];
 
     /* 5) Estoque por mês (os 12 últimos meses, na ordem do gráfico).
           O número vai como int: o Google Charts não desenha barra com texto. */
@@ -110,7 +100,7 @@ try {
     $primeiroMes = $agora->modify('first day of this month')->setTime(0, 0)
                          ->modify('-' . (MESES_NO_GRAFICO - 1) . ' months');
 
-    $porMes = estoquePorMes($pdo, $id, $dados['estoque'], $agora);
+    $porMes = estoquePorMes($pdo, $id, (int) $produto['estoque'], $agora);
 
     for ($i = 0; $i < MESES_NO_GRAFICO; $i++) {
         $mes    = $primeiroMes->modify("+$i months");
@@ -123,31 +113,9 @@ try {
         ];
     }
 
-    /* 6) Quem gerencia o produto (administradores e gerentes).
-          Fica em try próprio: se der problema aqui, o resto do modal ainda abre. */
-    $responsaveis = [];
-    try {
-        $r = $pdo->prepare(
-            "SELECT a.nome_administrador AS nome, 'Administrador' AS papel
-               FROM gerencia_administrador_produto g
-         INNER JOIN administrador a ON a.id_administrador = g.id_administrador
-              WHERE g.id_produto = :id1 AND g.ativo_administrador_produto = 1
-             UNION ALL
-             SELECT ge.nome_gerente, 'Gerente'
-               FROM gerencia_gerente_produto g
-         INNER JOIN gerente ge ON ge.id_gerente = g.id_gerente
-              WHERE g.id_produto = :id2 AND g.ativo_gerente_produto = 1"
-        );
-        $r->execute([':id1' => $id, ':id2' => $id]);
-        $responsaveis = $r->fetchAll();
-    } catch (PDOException $e) {
-        error_log('Erro ao buscar responsáveis do produto: ' . $e->getMessage());
-    }
-
     responder(true, 'OK', [
-        'dados'        => $dados,
-        'estoque'      => $estoque,
-        'responsaveis' => $responsaveis,
+        'dados'   => ['nome' => $produto['nome']],
+        'estoque' => $estoque,
     ]);
 
 } catch (PDOException $e) {
