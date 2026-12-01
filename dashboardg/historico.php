@@ -31,15 +31,11 @@ if (isset($tabelasUsuario[$tipoUsuario])) {
     $nomeUsuario = $stU->fetchColumn() ?: $nomeUsuario;
 }
 
-/* ===== CONSULTA DO HISTÓRICO =====
-   Junta as 5 tabelas (funcionario, gerente, administrador, maquina, produto) em uma lista só.
-   Diferente das outras páginas, aqui NÃO existe "WHERE ativo = 1": o histórico mostra
-   tudo, ativos e inativos. A coluna "ativo" (1 ou 0) diz qual é qual.
-
-   No UNION ALL todos os SELECTs precisam ter as MESMAS colunas, na MESMA ordem.
-   Por isso o que não existe em uma tabela vai como NULL.
-   Colunas: id, tipo, nome, email, telefone, id_cargo, id_setor, descricao, setor, ativo,
-            funcionamento, id_categoria, estoque, producao */
+/* ===== CONSULTA DO HISTÓRICO DO GERENTE =====
+   O gerente pode consultar somente funcionários e máquinas.
+   O histórico mostra ativos e inativos; o status é indicado pela coluna "ativo".
+   As demais tabelas não entram nesta consulta, portanto não aparecem nem podem ser
+   selecionadas pelo filtro desta página. */
 $sql = "SELECT f.id_funcionario       AS id,
                'funcionario'          AS tipo,
                f.nome_funcionario     AS nome,
@@ -47,7 +43,7 @@ $sql = "SELECT f.id_funcionario       AS id,
                f.telefone_funcionario AS telefone,
                f.id_cargo             AS id_cargo,
                f.id_setor             AS id_setor,
-               c.nome_cargo           AS descricao, /*Cargo/Modelo/Tipo: aqui é o cargo*/
+               c.nome_cargo           AS descricao,
                s.nome_setor           AS setor,
                f.ativo_funcionario    AS ativo,
                NULL                   AS funcionamento,
@@ -57,68 +53,38 @@ $sql = "SELECT f.id_funcionario       AS id,
         FROM funcionario f
         INNER JOIN cargo c ON c.id_cargo = f.id_cargo
         INNER JOIN setor s ON s.id_setor = f.id_setor
-        WHERE NOT (:tipo_f = 'funcionario' AND f.id_funcionario = :id_f) /*não mostra quem está logado*/
-
-        UNION ALL
-
-        SELECT g.id_gerente, 'gerente', g.nome_gerente,
-               g.email_gerente, g.telefone_gerente,
-               NULL, NULL, 'Gerente', 'Geral', g.ativo_gerente,
-               NULL, NULL, NULL, NULL
-        FROM gerente g
-        WHERE NOT (:tipo_g = 'gerente' AND g.id_gerente = :id_g) /*não mostra quem está logado*/
-
-        UNION ALL
-
-        SELECT a.id_administrador, 'administrador', a.nome_administrador,
-               a.email_administrador, a.telefone_administrador,
-               NULL, NULL, 'Administrador', 'Geral', a.ativo_administrador,
-               NULL, NULL, NULL, NULL
-        FROM administrador a
-        WHERE NOT (:tipo_a = 'administrador' AND a.id_administrador = :id_a) /*não mostra quem está logado*/
+        WHERE NOT (:tipo_f = 'funcionario' AND f.id_funcionario = :id_f)
 
         UNION ALL
 
         SELECT m.id_maquina, 'maquina', m.nome_maquina,
                NULL, NULL,
-               NULL, NULL, m.tipo_maquina, NULL, m.ativo_maquina, /*Cargo/Modelo/Tipo: aqui é o modelo*/
+               NULL, NULL, m.tipo_maquina, NULL, m.ativo_maquina,
                m.funcionamento_maquina, NULL, NULL, NULL
         FROM maquina m
 
-        UNION ALL
-
-        SELECT p.id_produto, 'produto', p.nome_produto,
-               NULL, NULL,
-               NULL, NULL, ct.tipo_categoria, NULL, p.ativo_produto, /*Cargo/Modelo/Tipo: aqui é o tipo (categoria)*/
-               NULL, p.id_categoria, p.estoque_produto, p.data_producao
-        FROM produto p
-        INNER JOIN categoria ct ON ct.id_categoria = p.id_categoria
-
         ORDER BY nome";
 
-/* A própria pessoa não aparece no histórico (assim ela não consegue se inativar).
-   Compara tipo + id, porque os ids se repetem entre as tabelas. */
+/* A própria pessoa não aparece no histórico caso esta página seja reutilizada
+   por uma sessão de funcionário. O gerente não é incluído na consulta. */
 $meuId = (int) ($_SESSION['usuario_id'] ?? 0);
 $stReg = $pdo->prepare($sql);
 $stReg->execute([
-    ':tipo_f' => $tipoUsuario, ':id_f' => $meuId,
-    ':tipo_g' => $tipoUsuario, ':id_g' => $meuId,
-    ':tipo_a' => $tipoUsuario, ':id_a' => $meuId,
+    ':tipo_f' => $tipoUsuario,
+    ':id_f' => $meuId,
 ]);
 $registros = $stReg->fetchAll();
 
-/* Setores e cargos: só para preencher os selects do modal de edição (igual ao index.php) */
+/* Setores e cargos: usados pelo modal de edição de funcionários. */
 $setores = $pdo->query("SELECT id_setor, nome_setor FROM setor")->fetchAll();
 $cargo   = $pdo->query("SELECT id_cargo, nome_cargo, tipo_cargo FROM cargo")->fetchAll();
 
-/* Rótulos do filtro "Registro". A chave é o valor da coluna "tipo" da consulta. */
+/* O filtro apresenta somente os tipos permitidos ao gerente. */
 $origens = [
-    'funcionario'   => 'Funcionário',
-    'gerente'       => 'Gerente',
-    'administrador' => 'Administrador',
-    'maquina'       => 'Máquina',
-    'produto'       => 'Produto',
+    'funcionario' => 'Funcionário',
+    'maquina'     => 'Máquina',
 ];
+
 
 $paginaAtual = basename($_SERVER['SCRIPT_NAME']); // para marcar o item ativo do menu
 
@@ -547,5 +513,6 @@ $menu = [ //array do menu (igual ao do index.php)
 <script src="js/historico-status.js"></script>
 <script src="js/conta.js"></script>
 <script src="js/filtros-lista.js"></script>
+<script src="js/listar_maquinas.js"></script>
 </body>
 </html>

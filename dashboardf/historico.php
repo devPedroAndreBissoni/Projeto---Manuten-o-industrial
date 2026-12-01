@@ -99,12 +99,61 @@ $sql = "SELECT f.id_funcionario       AS id,
 /* A própria pessoa não aparece no histórico (assim ela não consegue se inativar).
    Compara tipo + id, porque os ids se repetem entre as tabelas. */
 $meuId = (int) ($_SESSION['usuario_id'] ?? 0);
-$stReg = $pdo->prepare($sql);
-$stReg->execute([
-    ':tipo_f' => $tipoUsuario, ':id_f' => $meuId,
-    ':tipo_g' => $tipoUsuario, ':id_g' => $meuId,
-    ':tipo_a' => $tipoUsuario, ':id_a' => $meuId,
-]);
+
+/* FUNCIONÁRIO: só enxerga PRODUTOS e MÁQUINAS (e as características deles).
+   O WHERE é decidido aqui no servidor pelo tipo da sessão (nunca por algo vindo do navegador).
+   As tabelas de funcionário, gerente e administrador nem chegam a ser consultadas. */
+$soProdutos = ($tipoUsuario === 'funcionario');
+
+if ($soProdutos) {
+    // Funcionário consulta somente produtos e máquinas, mas com os mesmos campos
+    // esperados pelos botões de edição/detalhes/ativação do histórico do administrador.
+    $stReg = $pdo->query(
+        "SELECT p.id_produto          AS id,
+                'produto'             AS tipo,
+                p.nome_produto        AS nome,
+                NULL                  AS email,
+                NULL                  AS telefone,
+                NULL                  AS id_cargo,
+                NULL                  AS id_setor,
+                ct.tipo_categoria     AS descricao,
+                NULL                  AS setor,
+                p.ativo_produto       AS ativo,
+                NULL                  AS funcionamento,
+                p.id_categoria        AS id_categoria,
+                p.estoque_produto     AS estoque,
+                p.data_producao       AS producao
+         FROM produto p
+         INNER JOIN categoria ct ON ct.id_categoria = p.id_categoria
+
+         UNION ALL
+
+         SELECT m.id_maquina         AS id,
+                'maquina'            AS tipo,
+                m.nome_maquina       AS nome,
+                NULL                 AS email,
+                NULL                 AS telefone,
+                NULL                 AS id_cargo,
+                NULL                 AS id_setor,
+                m.tipo_maquina       AS descricao,
+                NULL                 AS setor,
+                m.ativo_maquina      AS ativo,
+                m.funcionamento_maquina AS funcionamento,
+                NULL                 AS id_categoria,
+                NULL                 AS estoque,
+                NULL                 AS producao
+         FROM maquina m
+
+         ORDER BY nome"
+    );
+} else {
+    $stReg = $pdo->prepare($sql);
+    $stReg->execute([
+        ':tipo_f' => $tipoUsuario, ':id_f' => $meuId,
+        ':tipo_g' => $tipoUsuario, ':id_g' => $meuId,
+        ':tipo_a' => $tipoUsuario, ':id_a' => $meuId,
+    ]);
+}
 $registros = $stReg->fetchAll();
 
 /* Setores e cargos: só para preencher os selects do modal de edição (igual ao index.php) */
@@ -119,6 +168,10 @@ $origens = [
     'maquina'       => 'Máquina',
     'produto'       => 'Produto',
 ];
+
+if ($soProdutos) {
+    $origens = ['produto' => 'Produto', 'maquina' => 'Máquina']; // filtro "Registro" só com Produto e Máquina
+}
 
 $paginaAtual = basename($_SERVER['SCRIPT_NAME']); // para marcar o item ativo do menu
 
@@ -264,18 +317,12 @@ $menu = [ //array do menu (igual ao do index.php)
                                 </span>
                             </td>
                             <td class="actions">
-                                <!--Os botões abaixo são os mesmos do index.php. Os data-* levam os dados da linha para o modal-->
-
-                                <!--Abre o modal com todas as informações do registro (dados buscados em detalhes.php)-->
-                                <button type="button" class="btn-detalhes" aria-label="Detalhes" title = "Detalhes"
+                                <!--Detalhes do registro.-->
+                                <button type="button" class="btn-detalhes" aria-label="Detalhes" title="Detalhes"
                                     data-id="<?= (int) $f['id'] ?>"
                                     data-tipo="<?= htmlspecialchars($f['tipo']) ?>">
                                     <img src="img/listar.svg" alt="detalhes" class="listar">
                                 </button>
-
-                                <?php if ($estaAtivo): ?>
-                                <?php else: ?>
-                                <?php endif; ?>
                             </td>
                         </tr>
                         <?php endforeach; ?>

@@ -567,5 +567,7 @@ $menu = [ //array do menu (igual ao do index.php)
 <script src="js/historico-status.js"></script>
 <script src="js/conta.js"></script>
 <script src="js/filtros-lista.js"></script>
+<script src="js/listar_maquinas.js"></script>
+<script src="js/detalhes_produto.js"></script>
 </body>
 </html>

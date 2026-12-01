@@ -83,6 +83,8 @@ $menu = [ //array do menu (igual ao do index.php)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Máquinas</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-32x32.png">
+    <link rel="manifest" href="img/favicon-32x32.png">
 </head>
 <body>
 <div class="page">
