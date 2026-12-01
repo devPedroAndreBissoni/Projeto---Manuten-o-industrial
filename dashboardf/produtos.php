@@ -100,7 +100,7 @@ $menu = [ //array do menu (igual ao do index.php)
                     <span class="avatar"></span>
                     <span><strong><?= htmlspecialchars($nomeUsuario) ?></strong></span>
                 </div>
-                
+
                 <button class="btn-login" type="button" data-action="login"> <!--Ícone do login/Usuário-->
                     <span class="icon-circle" aria-hidden="true">
                         <span class="icon-user"></span>
@@ -388,21 +388,11 @@ $menu = [ //array do menu (igual ao do index.php)
             <p class="modal-erro" id="historico-erro" role="alert" hidden></p>
 
             <div id="historico-conteudo" class="detalhes-conteudo" hidden>
-                <div class="detalhes-topo">
-                    <h3 class="detalhes-nome" id="historico-nome"></h3>
-                    <span id="historico-status" class="badge"></span>
-                </div>
-
-                <dl class="detalhes-grid" id="historico-grid"></dl>
+                <h3 class="detalhes-nome" id="historico-nome"></h3>
 
                 <section class="detalhes-secao">
                     <h3>Estoque por mês</h3>
                     <div class="historico-grafico" id="historico-grafico"></div>
-                </section>
-
-                <section class="detalhes-secao">
-                    <h3>Responsáveis</h3>
-                    <ul class="detalhes-lista" id="historico-resp"></ul>
                 </section>
             </div>
         </div>
