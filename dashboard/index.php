@@ -136,6 +136,8 @@ $menu = [ //array do menu //aqui
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+<link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <div class="page">
