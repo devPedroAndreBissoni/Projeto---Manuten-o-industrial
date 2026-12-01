@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 26/11/2026 às 14:06
+-- Tempo de geração: 01/12/2026 às 12:26
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -45,7 +45,7 @@ CREATE TABLE `administrador` (
 INSERT INTO `administrador` (`id_administrador`, `id_cargo`, `ativo_administrador`, `cpf_administrador`, `nome_administrador`, `email_administrador`, `telefone_administrador`, `senha_administrador`) VALUES
 (1, 1, 1, '11111111111', 'Admin Teste', 'admin@kdz.com', '41999990001', '$2b$12$BLjoVZQgYBnnAoy1Cw8/Vu0BLM8WSQEMvosyfYKIG32KS8apHyKDK'),
 (2, 1, 0, '11111111112', 'Admin Teste 2', 'admin2@kdz.com', '41999990002', '$2b$12$BLjoVZQgYBnnAoy1Cw8/Vu0BLM8WSQEMvosyfYKIG32KS8apHyKDK'),
-(3, 1, 1, '54861770033', 'Lucas Emanuel', 'lucasemanuel@kdz.com', '41291837218', '$2y$12$WdxyIheGFQI2JYkolux4EO1B5VicbxXi1ws/T2PdqIBH2N0xprYcO'),
+(3, 1, 1, '54861770033', 'Lucas Emanuel', 'lucasemanuelbrazleite@gmail.com', '41291837218', '$2y$12$lN4Hjk9HBNaaAYYgm8OOju4Oxpdo1.sJ.leqSd3kqPnpy6/VuEgmq'),
 (4, 1, 1, '59168978804', 'Felipe Alexandre', 'felps@kdz.com', '41991014814', '$2y$12$J3T5o0UJBe707nDFuA6ACOu8SWGSAJezQbmsAI..fZD50GHPjo692'),
 (5, 1, 1, '43195216922', 'Eduardo Fischer', 'eduardo@kdz.com', '41991298137', '$2y$12$CkF.58RH5tdn8gdVP9OgpO4uVQC/uE6lr/bunPa3bmI2NgDFXv9WW'),
 (6, 1, 1, '89045866153', 'Isabela', 'isa@kdz.com', '41991232139', '$2y$12$1L0U./ULMyKHJ0JfyifovetkGl.viNiBzgZNeSw6vqtgDEEQDv0dO');
@@ -742,6 +742,7 @@ CREATE TRIGGER `trg_produto_estoque_au` AFTER UPDATE ON `produto` FOR EACH ROW B
   IF NEW.`estoque_produto` <> OLD.`estoque_produto` THEN
     IF EXISTS (SELECT 1 FROM `estoque_mensal`
                 WHERE `id_produto` = NEW.`id_produto`
+
                   AND `mes` = DATE_FORMAT(CURDATE(), '%Y-%m-01')) THEN
       UPDATE `estoque_mensal`
          SET `quantidade` = NEW.`estoque_produto`
@@ -890,6 +891,29 @@ INSERT INTO `recebe_maquina_ords` (`id_recebe_maquina_ords`, `id_maquina`, `id_o
 (115, 4, 1114),
 (116, 4, 1115),
 (117, 4, 1116);
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `recuperacao_senha`
+--
+
+CREATE TABLE `recuperacao_senha` (
+  `id_recuperacao` int(11) NOT NULL,
+  `origem` enum('funcionario','administrador','gerente') NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `token_hash` char(64) NOT NULL,
+  `expira_em` datetime NOT NULL,
+  `usado` tinyint(1) NOT NULL DEFAULT 0,
+  `criado_em` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `recuperacao_senha`
+--
+
+INSERT INTO `recuperacao_senha` (`id_recuperacao`, `origem`, `usuario_id`, `token_hash`, `expira_em`, `usado`, `criado_em`) VALUES
+(1, 'administrador', 3, 'd311a91bc6b6fd32898e5a4018906e078b869346780234c6e7086eb6a8322ecb', '2026-12-01 08:58:48', 0, '2026-12-01 07:58:48');
 
 -- --------------------------------------------------------
 
@@ -1061,6 +1085,13 @@ ALTER TABLE `recebe_maquina_ords`
   ADD KEY `id_ords` (`id_ords`);
 
 --
+-- Índices de tabela `recuperacao_senha`
+--
+ALTER TABLE `recuperacao_senha`
+  ADD PRIMARY KEY (`id_recuperacao`),
+  ADD KEY `token_hash` (`token_hash`);
+
+--
 -- Índices de tabela `setor`
 --
 ALTER TABLE `setor`
@@ -1141,6 +1172,12 @@ ALTER TABLE `ordem_de_serviço`
 --
 ALTER TABLE `recebe_maquina_ords`
   MODIFY `id_recebe_maquina_ords` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=118;
+
+--
+-- AUTO_INCREMENT de tabela `recuperacao_senha`
+--
+ALTER TABLE `recuperacao_senha`
+  MODIFY `id_recuperacao` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Restrições para tabelas despejadas
