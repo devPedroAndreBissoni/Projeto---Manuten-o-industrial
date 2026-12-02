@@ -90,6 +90,8 @@ $menu = [ //array do menu (igual ao do index.php)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Produtos</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <div class="page">

@@ -746,6 +746,26 @@ main {
 .tabela-ordens td {
     font-size: 22px;
 }
+
+/*Colunas Urgência e Prazo centralizadas, com respiro entre elas*/
+.tabela-ordens th:nth-child(3),
+.tabela-ordens th:nth-child(4),
+.tabela-ordens td:nth-child(3),
+.tabela-ordens td:nth-child(4) {
+    text-align: center;
+}
+
+.tabela-ordens th:nth-child(3),
+.tabela-ordens td:nth-child(3) {
+    padding-left: 28px;
+    padding-right: 28px;
+}
+
+.tabela-ordens td.col-prazo {
+    padding-left: 36px;
+    padding-right: 36px;
+    white-space: nowrap;
+}
 /*Campo de data (modal de novo produto) - mesmo visual dos outros campos*/
 .modal-body input[type="date"] {
     width: 100%;

@@ -79,6 +79,9 @@ try {
         ':e2' => $email, ':ida' => $idAdministrador,
         ':e3' => $email, ':idg' => $idGerente,
     ]);
+    if ((int) $dup->fetchColumn() > 0) {
+        responder(false, 'Este e-mail já está em uso por outro registro.', ['campo' => 'email'], 409);
+    }
 
     /* 5) UPDATE conforme o tipo (as duas tabelas são diferentes) */
     if ($tipo === 'funcionario') {
@@ -93,9 +96,6 @@ try {
             $idSetor = (int) $atual->fetchColumn();
         }
 
-        if (!$idCargo || !$idSetor) {
-            responder(false, 'Selecione o cargo e o setor.', [], 422);
-        }
         if (!$idCargo || !$idSetor) {
             responder(false, 'Selecione o cargo e o setor.', [], 422);
         }
@@ -142,7 +142,7 @@ try {
         ]);
     }
 
-    /* Administrador: cargo e setor são fixos, só edita dados pessoais */
+    /* Gerente: edita dados pessoais e o setor */
     if ($tipo === 'gerente') {
         if (!$podeSetor) {
             responder(false, 'Você não tem permissão para editar gerentes.', [], 403);
@@ -174,6 +174,29 @@ try {
             'telefone' => $telefone,
         ]);
     }
+
+    if ($tipo === 'administrador') {
+        $up = $pdo->prepare(
+            "UPDATE administrador
+                SET nome_administrador     = :nome,
+                    email_administrador    = :email,
+                    telefone_administrador = :tel
+              WHERE id_administrador = :id"
+        );
+        $up->execute([':nome' => $nome, ':email' => $email, ':tel' => $telefone, ':id' => $id]);
+
+        responder(true, 'Administrador atualizado com sucesso!', [
+            'nome'     => $nome,
+            'cargo'    => 'Administrador',
+            'setor'    => 'Geral',
+            'email'    => $email,
+            'telefone' => $telefone,
+        ]);
+    }
+
+    // nunca terminar sem resposta JSON (o navegador mostraria "não foi possível se conectar")
+    responder(false, 'Tipo de registro não suportado.', [], 422);
+
 } catch (PDOException $e) {
     error_log('Erro ao editar registro: ' . $e->getMessage());
     responder(false, 'Erro ao salvar no banco de dados.', [], 500);

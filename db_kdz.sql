@@ -1,3 +1,12 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Tempo de geração: 02/12/2026 às 11:38
+-- Versão do servidor: 10.4.32-MariaDB
+-- Versão do PHP: 8.2.12
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -111,7 +120,7 @@ INSERT INTO `chama_administrador_ords` (`id_chama_administrador_ords`, `id_admin
 (6, 1, 1100, 1, '2026-12-01 08:23:45'),
 (7, 1, 1090, 1, '2026-12-01 08:23:45'),
 (8, 3, 1112, 0, NULL),
-(9, 3, 1098, 0, NULL),
+(9, 3, 1098, 1, '2026-12-02 07:33:28'),
 (10, 3, 1076, 1, '2026-12-01 05:51:44'),
 (11, 4, 1114, 0, NULL),
 (12, 4, 1101, 1, '2026-11-30 08:51:44'),
@@ -272,7 +281,16 @@ INSERT INTO `estoque_mensal` (`id_estoque_mensal`, `id_produto`, `mes`, `quantid
 (57, 5, '2026-08-01', 1420),
 (58, 5, '2026-09-01', 1310),
 (59, 5, '2026-10-01', 1640),
-(60, 5, '2026-11-01', 1500);
+(60, 5, '2026-11-01', 1500),
+(61, 6, '2026-12-01', 70),
+(62, 7, '2026-12-01', 250),
+(63, 8, '2026-12-01', 300),
+(64, 9, '2026-12-01', 900),
+(65, 10, '2026-12-01', 400),
+(66, 11, '2026-12-01', 600),
+(67, 12, '2026-12-01', 260),
+(68, 13, '2026-12-01', 400),
+(69, 14, '2026-12-01', 250);
 
 -- --------------------------------------------------------
 
@@ -522,6 +540,21 @@ CREATE TABLE `gerencia_administrador_produto` (
   `id_produto` int(11) NOT NULL,
   `ativo_administrador_produto` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `gerencia_administrador_produto`
+--
+
+INSERT INTO `gerencia_administrador_produto` (`id_administrador_produto`, `id_administrador`, `id_produto`, `ativo_administrador_produto`) VALUES
+(1, 3, 6, 1),
+(2, 3, 7, 1),
+(3, 3, 8, 1),
+(4, 3, 9, 1),
+(5, 3, 10, 1),
+(6, 3, 11, 1),
+(7, 3, 12, 1),
+(8, 3, 13, 1),
+(9, 3, 14, 1);
 
 -- --------------------------------------------------------
 
@@ -786,7 +819,16 @@ INSERT INTO `produto` (`id_produto`, `id_categoria`, `nome_produto`, `estoque_pr
 (2, 1, 'Chapa de Aço 2mm', 250, '2026-10-05', 1),
 (3, 2, 'Correia Dentada CD-45', 120, '2026-10-10', 1),
 (4, 1, 'Caixa Plástica 20L', 900, '2026-11-25', 1),
-(5, 3, 'Tampa Plástica Universal', 1500, '2026-10-20', 1);
+(5, 3, 'Tampa Plástica Universal', 1500, '2026-10-20', 1),
+(6, 3, 'Cavalo de Madeira', 70, '2026-04-28', 1),
+(7, 3, 'Bloco de Montar', 250, '2026-05-18', 1),
+(8, 3, 'Tremzinho', 300, '2026-06-03', 1),
+(9, 1, 'Madeira Compensada', 900, '2026-01-31', 1),
+(10, 1, 'Pinus', 400, '2026-02-03', 1),
+(11, 1, 'MDF', 600, '2026-02-05', 1),
+(12, 2, 'Rodas de madeira', 260, '2026-03-20', 1),
+(13, 2, 'Pinus', 400, '2026-02-03', 1),
+(14, 2, 'Blocos de madeira', 250, '2026-05-18', 1);
 
 --
 -- Acionadores `produto`
@@ -1194,7 +1236,7 @@ ALTER TABLE `chama_gerente_ords`
 -- AUTO_INCREMENT de tabela `estoque_mensal`
 --
 ALTER TABLE `estoque_mensal`
-  MODIFY `id_estoque_mensal` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
+  MODIFY `id_estoque_mensal` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=70;
 
 --
 -- AUTO_INCREMENT de tabela `gerencia_administrador_funcionario`
@@ -1212,7 +1254,7 @@ ALTER TABLE `gerencia_administrador_maquina`
 -- AUTO_INCREMENT de tabela `gerencia_administrador_produto`
 --
 ALTER TABLE `gerencia_administrador_produto`
-  MODIFY `id_administrador_produto` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_administrador_produto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de tabela `gerencia_gerente_funcionario`

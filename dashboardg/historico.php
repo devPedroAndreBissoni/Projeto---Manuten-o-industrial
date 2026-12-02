@@ -120,6 +120,8 @@ $menu = [ //array do menu (igual ao do index.php)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Histórico</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <div class="page">
@@ -246,7 +248,7 @@ $menu = [ //array do menu (igual ao do index.php)
                                 </button>
 
                                 <!--Abre o modal com todas as informações do registro (dados buscados em detalhes.php)-->
-                                <button type="button" class="btn-detalhes" aria-label="Detalhes" title = "Detalhes"
+                                <button type="button" class="<?= $f['tipo'] === 'maquina' ? 'btn-detalhes-maquina' : 'btn-detalhes' ?>" aria-label="Detalhes" title = "Detalhes"
                                     data-id="<?= (int) $f['id'] ?>"
                                     data-tipo="<?= htmlspecialchars($f['tipo']) ?>">
                                     <img src="img/listar.svg" alt="detalhes" class="listar">
@@ -363,6 +365,46 @@ $menu = [ //array do menu (igual ao do index.php)
                 <section class="detalhes-secao">
                     <h3>Ordens de serviço</h3>
                     <ul class="detalhes-lista" id="detalhes-os"></ul>
+                </section>
+            </div>
+        </div>
+
+        <div class="modal-foot">
+            <button type="button" class="btn-secondary" data-fechar>Fechar</button>
+        </div>
+    </div>
+</div>
+
+<!--Modal de detalhes da máquina (dados buscados em detalhes_maquina.php)-->
+<div class="modal" id="modal-detalhes-maquina" role="dialog" aria-modal="true" aria-labelledby="maq-detalhes-titulo" hidden>
+    <div class="modal-card largo">
+        <div class="modal-head">
+            <h2 id="maq-detalhes-titulo">Detalhes da máquina</h2>
+            <button type="button" class="modal-close" data-fechar aria-label="Fechar">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <input type="hidden" id="maq-detalhes-csrf" value="<?= htmlspecialchars($csrf) ?>">
+
+            <p class="detalhes-carregando" id="maq-detalhes-carregando">Carregando...</p>
+            <p class="modal-erro" id="maq-detalhes-erro" role="alert" hidden></p>
+
+            <div id="maq-detalhes-conteudo" class="detalhes-conteudo" hidden>
+                <div class="detalhes-topo">
+                    <h3 class="detalhes-nome" id="maq-detalhes-nome"></h3>
+                    <span id="maq-detalhes-status" class="badge"></span>
+                </div>
+
+                <dl class="detalhes-grid" id="maq-detalhes-grid"></dl>
+
+                <section class="detalhes-secao">
+                    <h3>Responsáveis</h3>
+                    <ul class="detalhes-lista" id="maq-detalhes-resp"></ul>
+                </section>
+
+                <section class="detalhes-secao">
+                    <h3>Ordens de serviço</h3>
+                    <ul class="detalhes-lista" id="maq-detalhes-os"></ul>
                 </section>
             </div>
         </div>
@@ -526,6 +568,6 @@ $menu = [ //array do menu (igual ao do index.php)
 <script src="js/historico-status.js"></script>
 <script src="js/conta.js"></script>
 <script src="js/filtros-lista.js"></script>
-<script src="js/listar_maquinas.js"></script>
+<script src="js/detalhes_maquina.js"></script>
 </body>
 </html>
