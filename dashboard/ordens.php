@@ -104,6 +104,8 @@ $menu = [ //array do menu (igual ao do index.php)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ordens de Serviço</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <div class="page">
@@ -202,11 +204,11 @@ $menu = [ //array do menu (igual ao do index.php)
             <div class="table-card">
                 <table class="tabela-ordens">
                     <thead>
-                        <tr><th>Máquina</th><th>Manutenção</th><th>Urgência</th><th>Abertura</th><th class="center">Ações</th></tr>
+                        <tr><th>Máquina</th><th>Manutenção</th><th>Urgência</th><th>Prazo</th><th>Abertura</th><th class="center">Ações</th></tr>
                     </thead>
                     <tbody>
                         <tr id="sem-resultados" <?= $ordens ? 'hidden' : '' ?>>
-                            <td colspan="5" class="center">Nenhum registro encontrado.</td>
+                            <td colspan="6" class="center">Nenhum registro encontrado.</td>
                         </tr>
                         <?php foreach ($ordens as $o): ?>
                         <tr data-filtravel
@@ -215,8 +217,10 @@ $menu = [ //array do menu (igual ao do index.php)
                             <td class="col-nome"><?= htmlspecialchars($o['maquina'] ?? '-') ?></td>
                             <td class="col-tipo"><?= htmlspecialchars($o['tipo'] ?? '-') ?></td>
                             <td class="col-urgencia">
-                                <span class="badge <?= classeUrgencia((string) $o['urgencia']) ?>"><?= htmlspecialchars($o['urgencia']) ?></span>
+                                <span class="badge <?= classeUrgencia((string) $o['urgencia']) ?>"
+                                      title="<?= htmlspecialchars(prazoUrgencia((string) $o['urgencia'])) ?>"><?= htmlspecialchars($o['urgencia']) ?></span>
                             </td>
+                            <td class="col-prazo"><?= htmlspecialchars(prazoUrgencia((string) $o['urgencia']) ?: '-') ?></td>
                             <td class="col-data"><?= htmlspecialchars(date('d/m/Y H:i', strtotime($o['data']))) ?></td>
                             <td class="actions">
                                 <!--Abre o modal com todas as informações da ordem (dados buscados em detalhes_ordem.php)-->

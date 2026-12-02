@@ -6,6 +6,7 @@
  */
 
 require_once 'conexao.php';
+require_once 'ordens_config.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -62,6 +63,7 @@ try {
     }
 
     $dados['ativo'] = (int) $dados['ativo'] === 1;
+    $dados['prazo'] = prazoUrgencia((string) $dados['urgencia']); // ex.: "Corrigir em até 3 dias"
     $dados['data']  = $dados['data'] ? date('d/m/Y H:i', strtotime($dados['data'])) : '-';
 
     /* 5) Máquina(s) da ordem */
