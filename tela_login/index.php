@@ -3,7 +3,12 @@ session_start();
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
+
+$erro_login  = $_SESSION['erro_login']  ?? "";
+$email_login = $_SESSION['email_login'] ?? "";
+unset($_SESSION['erro_login'], $_SESSION['email_login']);
 ?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -22,10 +27,21 @@ if (empty($_SESSION['csrf_token'])) {
     <div class="container">
         <h2 class="titulo">Bem-vindo à Kidzy!</h2>
 
+
         <form class="login" action="conectar.php" method="POST">
-            <div class="campo">
-                <label for="email">Digite o seu email:</label>
-                <input type="email" id="email" name="email" required>
+            <form class="login" action="conectar.php" method="POST">
+
+            <?php if ($erro_login !== ""): ?>
+            <div class="login-erro" role="alert">
+            <?= htmlspecialchars($erro_login) ?>
+            </div>
+            <?php endif; ?>
+
+        <div class="campo">
+        <label for="email">Digite o seu email:</label>
+        <input type="email" id="email" name="email" required
+               value="<?= htmlspecialchars($email_login) ?>"
+               <?= $erro_login !== "" ? 'autofocus' : '' ?>>
             </div>
             <div class="campo">
                 <label for="senha">Digite a sua Senha:</label>

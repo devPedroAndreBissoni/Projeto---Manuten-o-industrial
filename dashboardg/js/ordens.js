@@ -191,6 +191,7 @@
             campo('Tipo de manutenção', d.tipo);
             campo('Problema', d.descricao);
             campo('Data de abertura', d.data);
+            campo('Prazo para corrigir', d.prazo);
             campo('Responsável', d.responsavel);
             campo('Situação', d.ativo ? 'Ativa' : 'Inativa');
 

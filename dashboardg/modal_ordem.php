@@ -53,7 +53,8 @@ $maquinasOrdem = $maquinasOrdem ?? [];
                         <select name="urgencia" required>
                             <option value="" selected disabled>Selecione...</option>
                             <?php foreach (URGENCIAS as $u): ?>
-                            <option value="<?= htmlspecialchars($u) ?>"><?= htmlspecialchars($u) ?></option>
+                            <?php $p = prazoUrgencia($u); $p = $p === '' ? '' : mb_strtolower(mb_substr($p, 0, 1)) . mb_substr($p, 1); ?>
+                            <option value="<?= htmlspecialchars($u) ?>"><?= htmlspecialchars($u . ($p !== '' ? ' — ' . $p : '')) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </label>

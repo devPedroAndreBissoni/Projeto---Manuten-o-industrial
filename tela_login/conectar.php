@@ -2,6 +2,13 @@
 
 session_start();
 
+function voltarComErro($mensagem, $email = "") {
+    $_SESSION["erro_login"]  = $mensagem;
+    $_SESSION["email_login"] = $email; // para não precisar digitar o e-mail de novo
+    header("Location: index.php");
+    exit();
+}
+
 // Dados do banco
 $host   = "localhost";
 $user   = "root";
@@ -76,16 +83,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // 3) Valida
     if (!$dados) {
 
-        echo "Usuário não encontrado.";
+        voltarComErro("Usuário não encontrado.", $email);
 
     } elseif (!password_verify($senha_digitada, $dados["senha_hash"] ?? "")) {
 
-        echo "Senha incorreta.";
+        voltarComErro("Senha incorreta.", $email);
 
     } elseif ((int) ($dados["ativo"] ?? 0) !== 1) {
 
         // Conta inativada: os dados continuam no banco, mas o acesso fica bloqueado
-        echo "Esta conta está inativa. Procure um administrador.";
+        voltarComErro("Esta conta está inativa. Procure um administrador.", $email);
 
     } else {
 
@@ -107,9 +114,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION["email"] = $dados["email"];
             $_SESSION["cargo"] = $cargo;
 
-            // Chaves lidas pelo dashboard (nome no topo, "Minha conta", lista de funcionários).
-            // O tipo é a TABELA onde o usuário foi achado (não o cargo): um funcionário com
-            // cargo Administrador continua sendo da tabela funcionario, e o id só vale nela.
             $_SESSION["usuario_id"]   = (int) $dados["id"];
             $_SESSION["usuario_tipo"] = $dados["origem"];
 
@@ -117,7 +121,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             exit();
 
         } else {
-            echo "Seu cargo não tem permissão de acesso.";
+            voltarComErro("Seu cargo não tem permissão de acesso.", $email);
         }
     }
 }

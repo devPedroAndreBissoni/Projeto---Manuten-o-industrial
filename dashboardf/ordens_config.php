@@ -44,4 +44,18 @@ const PROBLEMAS_MANUTENCAO = [
     ],
 ];
 
-const URGENCIAS = ['Baixa', 'Média', 'Alta', 'Urgente'];    
+const URGENCIAS = ['Baixa', 'Média', 'Alta', 'Urgente'];
+
+/* Prazo para corrigir cada urgência (texto mostrado na tela). Mesmas chaves de URGENCIAS. */
+const PRAZOS_URGENCIA = [
+    'Baixa'   => 'Corrigir em até 1 semana',
+    'Média'   => 'Corrigir em até 4 dias',
+    'Alta'    => 'Corrigir em até 3 dias',
+    'Urgente' => 'Na hora ou no mesmo dia',
+];
+
+/* Devolve o prazo da urgência ('' se não houver) */
+function prazoUrgencia(string $urgencia): string
+{
+    return PRAZOS_URGENCIA[$urgencia] ?? '';
+}
