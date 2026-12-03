@@ -94,6 +94,12 @@ $menu = [ //array do menu (igual ao do index.php)
         "arquivo" => 'historico.php',
         "icone" => "img/historico.svg"
     ],
+    [
+        "nome" => "Ajuda",
+        "arquivo" => 'ajuda.php',
+        "icone" => "img/ajuda.svg",
+        "rodape" => true 
+    ], 
 ];
 
 ?>
@@ -156,7 +162,7 @@ $menu = [ //array do menu (igual ao do index.php)
     <?php foreach ($menu as $item): ?> <!--Parte que faz o menu ser verificado como ativo-->
         <?php $ativo = (basename($item['arquivo']) === $paginaAtual) ? 'active' : ''; ?>
         <a href="<?= htmlspecialchars($item['arquivo']) ?>"
-           class="side-item <?= $ativo ?>"
+           class="side-item <?= $ativo ?> <?= !empty($item['rodape']) ? 'side-rodape' : '' ?>"
            <?= $ativo ? 'aria-current="page"' : '' ?>>
             <img src="<?= htmlspecialchars($item['icone']) ?>" alt="">
             <span><?= htmlspecialchars($item['nome']) ?></span>

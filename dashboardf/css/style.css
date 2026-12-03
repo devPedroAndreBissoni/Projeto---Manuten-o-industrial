@@ -746,6 +746,26 @@ main {
 .tabela-ordens td {
     font-size: 22px;
 }
+
+/*Colunas Urgência e Prazo centralizadas, com respiro entre elas*/
+.tabela-ordens th:nth-child(3),
+.tabela-ordens th:nth-child(4),
+.tabela-ordens td:nth-child(3),
+.tabela-ordens td:nth-child(4) {
+    text-align: center;
+}
+
+.tabela-ordens th:nth-child(3),
+.tabela-ordens td:nth-child(3) {
+    padding-left: 28px;
+    padding-right: 28px;
+}
+
+.tabela-ordens td.col-prazo {
+    padding-left: 36px;
+    padding-right: 36px;
+    white-space: nowrap;
+}
 /*Campo de data (modal de novo produto) - mesmo visual dos outros campos*/
 .modal-body input[type="date"] {
     width: 100%;
@@ -947,4 +967,200 @@ main {
     padding: 28px 18px;
     text-align: center;
     color: #5a5a5a;
+}
+
+/*Ajuda (ajuda.php) - cole no final do style.css*/
+
+/*Item Ajuda no fim da sidebar (margin-top:auto empurra para baixo)*/
+.side-rodape {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, .25);
+}
+
+.side-rodape img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.ajuda-perfil {
+    font-size: 18px;
+}
+
+.ajuda-busca .search {
+    width: min(100%, 460px);
+}
+
+.ajuda-resumo {
+    margin: 0 0 24px;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.ajuda-vazio {
+    margin: 0 0 24px;
+    padding: 28px 18px;
+    text-align: center;
+    color: #5a5a5a;
+    font-size: 20px;
+}
+
+.ajuda-vazio[hidden],
+.ajuda-secao[hidden],
+.ajuda-item[hidden] {
+    display: none;
+}
+
+.ajuda-secao {
+    margin-bottom: 32px;
+}
+
+.ajuda-secao > h2 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--azescuro);
+}
+
+/*Cartões (recursos gerais e abas)*/
+.ajuda-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+}
+
+.ajuda-card {
+    border: 1px solid var(--preto);
+    border-radius: 12px;
+    background: #fffaee;
+    overflow: hidden;
+}
+
+.ajuda-card h3 {
+    margin: 0;
+    padding: 12px 18px;
+    background: var(--azul);
+    color: var(--branco);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.ajuda-card p {
+    margin: 0;
+    padding: 14px 18px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.ajuda-card dl {
+    margin: 0;
+    padding: 14px 18px;
+}
+
+.ajuda-card dt {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--azescuro);
+}
+
+.ajuda-card dd {
+    margin: 2px 0 12px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.ajuda-card dd:last-child {
+    margin-bottom: 0;
+}
+
+/*Tabela de permissões (a coluna do perfil logado fica destacada)*/
+.ajuda-matriz {
+    min-height: 0;
+    overflow-x: auto;
+}
+
+.tabela-permissoes th,
+.tabela-permissoes td {
+    font-size: 17px;
+    padding: 12px 14px;
+    vertical-align: top;
+}
+
+.tabela-permissoes th {
+    font-weight: 700;
+}
+
+.tabela-permissoes td.col-voce {
+    background: var(--bege);
+}
+
+.tabela-permissoes th.col-voce {
+    background: var(--azescuro);
+}
+
+.sem-acesso {
+    color: #5a5a5a;
+    font-style: italic;
+}
+
+/*Perguntas frequentes (acordeão)*/
+.ajuda-faq details {
+    border: 1px solid var(--preto);
+    border-radius: 10px;
+    background: #fffaee;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.ajuda-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    font-size: 21px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.ajuda-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.ajuda-faq summary::after {
+    content: "+";
+    flex: 0 0 auto;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--azul);
+}
+
+.ajuda-faq details[open] summary {
+    background: var(--bege);
+}
+
+.ajuda-faq details[open] summary::after {
+    content: "\2013"; /* traço */
+}
+
+.ajuda-faq summary:focus-visible {
+    outline: 3px solid var(--amarelo);
+    outline-offset: -3px;
+}
+
+.ajuda-resp {
+    margin: 0;
+    padding: 14px 18px;
+    border-top: 1px solid var(--preto);
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+    .side-rodape {
+        margin-top: 0;
+        margin-left: auto;
+        border-top: 0;
+    }
+    .ajuda-faq summary {font-size: 18px;}
 }

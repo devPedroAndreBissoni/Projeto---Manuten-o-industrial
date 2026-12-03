@@ -25,7 +25,7 @@
 
     function desenhar(linhas) {
         if (!linhas || !linhas.length) {
-            mensagem('Sem dados para o gráfico.');
+            mensagem('Esta máquina ainda não tem registro de funcionamento nos últimos 30 dias.');            
             return;
         }
 

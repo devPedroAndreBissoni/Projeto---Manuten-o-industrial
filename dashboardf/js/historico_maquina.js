@@ -49,8 +49,15 @@
             mensagemGrafico('Gráfico indisponível.');
             return;
         }
-        if (!linhas || !linhas.some(l => l.mtbf !== null)) {
-            mensagemGrafico('Sem dados de falhas e funcionamento nos últimos meses.');
+        if (!linhas || !linhas.length) {
+            mensagemGrafico('Gráfico indisponível no momento.');
+            return;
+        }
+        if (!linhas.some(l => l.mtbf !== null)) {
+            const temFalhas = linhas.some(l => l.falhas > 0);
+            mensagemGrafico(temFalhas
+                ? 'Esta máquina tem ordens de serviço, mas ainda não tem registro de funcionamento para calcular o MTBF.'
+                : 'Nenhuma ordem de serviço nos últimos 12 meses para calcular o MTBF.');
             return;
         }
         if (!chartsPronto) return; // o callback acima desenha quando terminar de carregar
