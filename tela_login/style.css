@@ -212,3 +212,23 @@ body.modal-aberto { overflow: hidden; }
     text-decoration: none;
     font-weight: 600;
 }
+
+/* Aviso de erro do login */
+.login-erro {
+    background-color: #fde8e4;
+    color: #a12d17;
+    border: 1px solid #f3b8ac;
+    border-left: 5px solid #D84C32;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    min-height: 0;
+    animation: login-erro-entra 0.25s ease;
+}
+
+@keyframes login-erro-entra {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

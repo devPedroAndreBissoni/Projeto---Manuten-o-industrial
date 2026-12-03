@@ -62,7 +62,7 @@ function classeUrgencia(string $u): string
     switch ($u) {
         case 'Baixa': return 'badge-ativo';
         case 'Média': return 'badge-medio';
-        default:      return 'badge-inativo';  // Alta / Urgente
+        default:      return 'badge-inativo'; // Alta / Urgente
     }
 }
 
@@ -76,7 +76,7 @@ $menu = [ //array do menu (igual ao do index.php)
     ],
     [
         "nome" => 'Máq. e Equip.',
-        "arquivo" => '../dashboardg/maquinas.php',
+        "arquivo" => '../dashboard/maquinas.php',
         "icone" => "img/maquinas.svg"
     ],
     [
@@ -99,8 +99,6 @@ $menu = [ //array do menu (igual ao do index.php)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ordens de Serviço</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
-    <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <div class="page">
@@ -116,11 +114,13 @@ $menu = [ //array do menu (igual ao do index.php)
                     <span class="avatar"></span>
                     <span><strong><?= htmlspecialchars($nomeUsuario) ?></strong></span>
                 </div>
-                <button class="btn-login" type="button" data-action="login"> <!--Ícone do login/Usuário-->
+
+                <button class="btn-login" type="button" data-action="login" title="Login"> <!--Ícone do login/Usuário-->
                     <span class="icon-circle" aria-hidden="true">
                         <span class="icon-user"></span>
                     </span>
                 </button>
+
                 <!--Sino de notificações (js/notificacoes.js)-->
                 <div class="notif" id="notif" data-url="notificacoes.php">
                     <input type="hidden" id="notif-csrf" value="<?= htmlspecialchars($csrf) ?>">
@@ -136,7 +136,8 @@ $menu = [ //array do menu (igual ao do index.php)
                         <ul class="notif-lista" id="notif-lista"></ul>
                     </div>
                 </div>
-                <button type="button" class="icon-btn" id="btn-conta" aria-label="Configurações da conta">
+
+                <button type="button" class="icon-btn" id="btn-conta" aria-label="Configurações da conta" title="Configurações">
                     <img src="img/engrenagem.svg" alt="Config">
                 </button>
             </div>
@@ -158,7 +159,7 @@ $menu = [ //array do menu (igual ao do index.php)
         <main class ="content">
             <div class="content-head">
                 <h1>Ordens de Serviço</h1>
-                <button type="button" class="btn-primary" id="btn-nova-ordem" data-abrir-ordem> <!--Abre o modal de nova ordem (js/ordens.js)-->
+                <button type="button" class="btn-primary" id="btn-nova-ordem" data-abrir-ordem title="Nova Ordem"> <!--Abre o modal de nova ordem (js/ordens.js)-->
                     <span class = "icon-plus">
                         <img src="img/plus.svg" alt="+" class="plus">
                     </span>
@@ -196,11 +197,11 @@ $menu = [ //array do menu (igual ao do index.php)
             <div class="table-card">
                 <table class="tabela-ordens">
                     <thead>
-                        <tr><th>Máquina</th><th>Manutenção</th><th>Urgência</th><th>Abertura</th><th class="center">Ações</th></tr>
+                        <tr><th>Máquina</th><th>Manutenção</th><th>Urgência</th><th>Prazo</th><th>Abertura</th><th class="center">Ações</th></tr>
                     </thead>
                     <tbody>
                         <tr id="sem-resultados" <?= $ordens ? 'hidden' : '' ?>>
-                            <td colspan="5" class="center">Nenhum registro encontrado.</td>
+                            <td colspan="6" class="center">Nenhum registro encontrado.</td>
                         </tr>
                         <?php foreach ($ordens as $o): ?>
                         <tr data-filtravel
@@ -209,8 +210,10 @@ $menu = [ //array do menu (igual ao do index.php)
                             <td class="col-nome"><?= htmlspecialchars($o['maquina'] ?? '-') ?></td>
                             <td class="col-tipo"><?= htmlspecialchars($o['tipo'] ?? '-') ?></td>
                             <td class="col-urgencia">
-                                <span class="badge <?= classeUrgencia((string) $o['urgencia']) ?>"><?= htmlspecialchars($o['urgencia']) ?></span>
+                                <span class="badge <?= classeUrgencia((string) $o['urgencia']) ?>"
+                                      title="<?= htmlspecialchars(prazoUrgencia((string) $o['urgencia'])) ?>"><?= htmlspecialchars($o['urgencia']) ?></span>
                             </td>
+                            <td class="col-prazo"><?= htmlspecialchars(prazoUrgencia((string) $o['urgencia']) ?: '-') ?></td>
                             <td class="col-data"><?= htmlspecialchars(date('d/m/Y H:i', strtotime($o['data']))) ?></td>
                             <td class="actions">
                                 <!--Abre o modal com todas as informações da ordem (dados buscados em detalhes_ordem.php)-->
