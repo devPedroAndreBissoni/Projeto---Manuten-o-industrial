@@ -288,7 +288,7 @@ $menu = [ //array do menu (igual ao do index.php)
 </div>
 
 <!--Modal de edição (copiado do index.php)-->
-<div class="modal" id="modal-editar" role="dialog" aria-modal="true" aria-labelledby="editar-titulo" hidden>
+<div class="modal" id="modal-editar" data-pode-setor="<?= in_array($tipoUsuario, ['administrador', 'gerente'], true) ? '1' : '0' ?>" role="dialog" aria-modal="true" aria-labelledby="editar-titulo" hidden>
     <div class="modal-card">
         <div class="modal-head">
             <h2 id="editar-titulo">Editar Registro</h2>
@@ -315,8 +315,8 @@ $menu = [ //array do menu (igual ao do index.php)
                     <input type="text" name="telefone" required inputmode="tel" maxlength="15" placeholder="(41) 99999-0000">
                 </label>
 
-                <!--Só aparecem para funcionários (administrador tem cargo/setor fixos)-->
-                <label class="field campo-funcionario"> Setor:
+                <!--Setor: só para quem pode alterar (administrador/gerente); Cargo: só para funcionários-->
+                <label class="field campo-setor"> Setor:
                     <select name="id_setor" required>
                         <?php foreach ($setores as $s): ?>
                         <option value="<?= $s['id_setor'] ?>"><?= htmlspecialchars($s['nome_setor']) ?></option>

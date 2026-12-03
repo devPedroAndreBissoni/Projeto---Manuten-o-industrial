@@ -87,10 +87,9 @@ try {
     if ($tipo === 'funcionario') {
         $idCargo = filter_var($_POST['id_cargo'] ?? '', FILTER_VALIDATE_INT);
 
-        if ($podeSetor) {
-            $idSetor = filter_var($_POST['id_setor'] ?? '', FILTER_VALIDATE_INT);
-        } else {
-            // sem permissão: ignora o que veio do navegador e mantém o setor atual do banco
+        $idSetor = $podeSetor ? filter_var($_POST['id_setor'] ?? '', FILTER_VALIDATE_INT) : false;
+        if (!$idSetor) {
+            // sem permissão (ou setor não enviado): mantém o setor atual do banco
             $atual = $pdo->prepare("SELECT id_setor FROM funcionario WHERE id_funcionario = ?");
             $atual->execute([$id]);
             $idSetor = (int) $atual->fetchColumn();
