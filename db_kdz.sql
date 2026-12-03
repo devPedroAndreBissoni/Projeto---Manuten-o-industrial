@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 03/12/2026 às 01:59
+-- Tempo de geração: 03/12/2026 às 12:25
 -- Versão do servidor: 10.4.32-MariaDB
--- Versão do PHP: 8.0.30
+-- Versão do PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -43,7 +43,7 @@ CREATE TABLE `administrador` (
 --
 
 INSERT INTO `administrador` (`id_administrador`, `id_cargo`, `ativo_administrador`, `cpf_administrador`, `nome_administrador`, `email_administrador`, `telefone_administrador`, `senha_administrador`) VALUES
-(1, 1, 1, '11111111111', 'Admin Teste', 'admin@kdz.com', '41999990001', '$2b$12$BLjoVZQgYBnnAoy1Cw8/Vu0BLM8WSQEMvosyfYKIG32KS8apHyKDK'),
+(1, 1, 0, '11111111111', 'Admin Teste', 'admin@kdz.com', '41999990001', '$2b$12$BLjoVZQgYBnnAoy1Cw8/Vu0BLM8WSQEMvosyfYKIG32KS8apHyKDK'),
 (2, 1, 0, '11111111112', 'Admin Teste 2', 'admin2@kdz.com', '41999990002', '$2b$12$BLjoVZQgYBnnAoy1Cw8/Vu0BLM8WSQEMvosyfYKIG32KS8apHyKDK'),
 (3, 1, 1, '54861770033', 'Lucas Emanuel', 'lucasemanuelbrazleite@gmail.com', '41291837218', '$2y$12$lN4Hjk9HBNaaAYYgm8OOju4Oxpdo1.sJ.leqSd3kqPnpy6/VuEgmq'),
 (4, 1, 1, '59168978804', 'Felipe Alexandre', 'felps@kdz.com', '41991014814', '$2y$12$J3T5o0UJBe707nDFuA6ACOu8SWGSAJezQbmsAI..fZD50GHPjo692'),
@@ -398,7 +398,17 @@ INSERT INTO `estoque_mensal` (`id_estoque_mensal`, `id_produto`, `mes`, `quantid
 (174, 14, '2026-08-01', 286),
 (175, 14, '2026-09-01', 237),
 (176, 14, '2026-10-01', 211),
-(177, 14, '2026-11-01', 275);
+(177, 14, '2026-11-01', 275),
+(197, 15, '2026-12-01', 100),
+(198, 15, '2026-03-01', 100),
+(199, 15, '2026-04-01', 100),
+(200, 15, '2026-05-01', 100),
+(201, 15, '2026-06-01', 100),
+(202, 15, '2026-07-01', 100),
+(203, 15, '2026-08-01', 100),
+(204, 15, '2026-09-01', 100),
+(205, 15, '2026-10-01', 100),
+(206, 15, '2026-11-01', 100);
 
 -- --------------------------------------------------------
 
@@ -662,7 +672,8 @@ INSERT INTO `gerencia_administrador_produto` (`id_administrador_produto`, `id_ad
 (6, 3, 11, 1),
 (7, 3, 12, 1),
 (8, 3, 13, 1),
-(9, 3, 14, 1);
+(9, 3, 14, 1),
+(10, 3, 15, 1);
 
 -- --------------------------------------------------------
 
@@ -924,10 +935,10 @@ CREATE TABLE `produto` (
 
 INSERT INTO `produto` (`id_produto`, `id_categoria`, `nome_produto`, `estoque_produto`, `data_producao`, `ativo_produto`) VALUES
 (1, 1, 'Granulado de Polipropileno 25kg', 500, '2026-10-01', 1),
-(2, 1, 'Chapa de Aço 2mm', 250, '2026-10-05', 1),
-(3, 2, 'Correia Dentada CD-45', 120, '2026-10-10', 1),
-(4, 1, 'Caixa Plástica 20L', 900, '2026-11-25', 1),
-(5, 3, 'Tampa Plástica Universal', 1500, '2026-10-20', 1),
+(2, 1, 'Chapa de Aço 2mm', 250, '2026-10-05', 0),
+(3, 2, 'Correia Dentada CD-45', 120, '2026-10-10', 0),
+(4, 1, 'Caixa Plástica 20L', 900, '2026-11-25', 0),
+(5, 3, 'Tampa Plástica Universal', 1500, '2026-10-20', 0),
 (6, 3, 'Cavalo de Madeira', 70, '2026-04-28', 1),
 (7, 3, 'Bloco de Montar', 250, '2026-05-18', 1),
 (8, 3, 'Tremzinho', 300, '2026-06-03', 1),
@@ -936,15 +947,29 @@ INSERT INTO `produto` (`id_produto`, `id_categoria`, `nome_produto`, `estoque_pr
 (11, 1, 'MDF', 600, '2026-02-05', 1),
 (12, 2, 'Rodas de madeira', 260, '2026-03-20', 1),
 (13, 2, 'Pinus', 400, '2026-02-03', 1),
-(14, 2, 'Blocos de madeira', 250, '2026-05-18', 1);
+(14, 2, 'Blocos de madeira', 250, '2026-05-18', 1),
+(15, 1, 'oiii', 100, '2026-03-31', 1);
 
 --
 -- Acionadores `produto`
 --
 DELIMITER $$
 CREATE TRIGGER `trg_produto_estoque_ai` AFTER INSERT ON `produto` FOR EACH ROW BEGIN
-  INSERT INTO `estoque_mensal` (`id_produto`, `mes`, `quantidade`)
-  VALUES (NEW.`id_produto`, DATE_FORMAT(CURDATE(), '%Y-%m-01'), NEW.`estoque_produto`);
+  DECLARE v_mes   DATE;
+  DECLARE v_atual DATE;
+  DECLARE v_i     INT DEFAULT 0;
+
+  SET v_atual = DATE_FORMAT(CURDATE(), '%Y-%m-01');
+  SET v_mes   = DATE_FORMAT(LEAST(NEW.`data_producao`, CURDATE()), '%Y-%m-01');
+
+  -- limite de 120 meses (10 anos) só por segurança
+  WHILE v_mes <= v_atual AND v_i < 120 DO
+    INSERT INTO `estoque_mensal` (`id_produto`, `mes`, `quantidade`)
+    VALUES (NEW.`id_produto`, v_mes, NEW.`estoque_produto`);
+
+    SET v_mes = DATE_ADD(v_mes, INTERVAL 1 MONTH);
+    SET v_i   = v_i + 1;
+  END WHILE;
 END
 $$
 DELIMITER ;
@@ -1320,7 +1345,7 @@ ALTER TABLE `setor`
 -- AUTO_INCREMENT de tabela `administrador`
 --
 ALTER TABLE `administrador`
-  MODIFY `id_administrador` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_administrador` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de tabela `chama_administrador_ords`
@@ -1344,7 +1369,7 @@ ALTER TABLE `chama_gerente_ords`
 -- AUTO_INCREMENT de tabela `estoque_mensal`
 --
 ALTER TABLE `estoque_mensal`
-  MODIFY `id_estoque_mensal` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=197;
+  MODIFY `id_estoque_mensal` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=213;
 
 --
 -- AUTO_INCREMENT de tabela `gerencia_administrador_funcionario`
@@ -1362,7 +1387,7 @@ ALTER TABLE `gerencia_administrador_maquina`
 -- AUTO_INCREMENT de tabela `gerencia_administrador_produto`
 --
 ALTER TABLE `gerencia_administrador_produto`
-  MODIFY `id_administrador_produto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id_administrador_produto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT de tabela `gerencia_gerente_funcionario`
